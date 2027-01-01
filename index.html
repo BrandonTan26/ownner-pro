@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BRC TECH PRO — Owner Hub</title>
+<style>
+:root{--bg:#070b18;--bg2:#0e1529;--card:#111932;--card2:#162040;--line:#223059;--txt:#edf1ff;--muted:#93a1c8;--acc:#7c3aed;--acc2:#4f46e5;--grad:linear-gradient(135deg,#7c3aed,#4f46e5);--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--info:#38bdf8;--shadow:0 12px 30px rgba(0,0,0,.35)}
+html[data-theme="light"]{--bg:#f2f4fb;--bg2:#e8ecf8;--card:#ffffff;--card2:#f6f7fc;--line:#d5dcf0;--txt:#111830;--muted:#5b6787;--shadow:0 8px 24px rgba(17,24,48,.08)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 420px at 85% -10%,rgba(124,58,237,.22),transparent 65%),radial-gradient(700px 380px at -10% 0%,rgba(79,70,229,.18),transparent 60%),var(--bg);color:var(--txt);min-height:100vh;padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-pri{background:var(--grad);border-color:transparent;color:#fff}
+.btn-ok{background:#059669;border-color:transparent;color:#fff}
+.btn-wa{background:#16a34a;border-color:transparent;color:#fff}
+.btn-warn{background:#d97706;border-color:transparent;color:#fff}
+.btn-bad{background:#dc2626;border-color:transparent;color:#fff}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.inp,select.inp,textarea.inp{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.inp:focus{border-color:var(--acc)}
+textarea.inp{resize:vertical;min-height:68px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.field{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px}
+.muted{color:var(--muted);font-size:12px}
+/* Login */
+.login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-box{width:100%;max-width:410px;padding:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.3px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(124,58,237,.4)}
+.pw-wrap{position:relative}
+.pw-wrap .pw-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;font-weight:700;padding:4px 6px}
+/* Header & Tabs */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(7,11,24,.78);border-bottom:1px solid var(--line)}
+html[data-theme="light"] .topbar{background:rgba(242,244,251,.85)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 4px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.tab{background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--grad);border-color:transparent;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.dot.off{background:var(--bad)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .k-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kpi .k-val{font-size:26px;font-weight:800;margin-top:4px}
+.kpi.ok .k-val{color:var(--ok)}.kpi.warn .k-val{color:var(--warn)}.kpi.bad .k-val{color:var(--bad)}.kpi.info .k-val{color:var(--info)}.kpi.acc .k-val{color:#a78bfa}
+.dash-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-bottom:12px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px}
+.bar-track{flex:1;height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;background:var(--grad);border-radius:99px}
+/* Badges & Items */
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.st-ACTIVE{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
+.st-PENDING{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+.st-EXPIRED{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+.st-SUSPENDED{background:rgba(148,163,184,.18);color:#cbd5e1;border:1px solid rgba(148,163,184,.35)}
+.st-REJECTED{background:rgba(220,38,38,.18);color:#fca5a5;border:1px solid rgba(220,38,38,.35)}
+.st-OFF{background:rgba(148,163,184,.16);color:var(--muted);border:1px solid var(--line)}
+html[data-theme="light"] .st-ACTIVE{color:#047857}html[data-theme="light"] .st-PENDING{color:#b45309}html[data-theme="light"] .st-EXPIRED,html[data-theme="light"] .st-REJECTED{color:#b91c1c}html[data-theme="light"] .st-SUSPENDED{color:#475569}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:13px}
+.item-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 12px;margin:10px 0;font-size:12px}
+.item-meta span{color:var(--muted);display:block;font-size:10px;text-transform:uppercase;font-weight:700}
+.key-box{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px dashed var(--acc);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700;color:#c4b5fd}
+html[data-theme="light"] .key-box{color:#5b21b6}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.log-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.log-tbl th,.log-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.log-tbl th{color:var(--muted);font-size:11px;text-transform:uppercase}
+/* Modal & Toast */
+.overlay{position:fixed;inset:0;background:rgba(3,6,16,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;border:1px solid #6366f1;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.err{background:#7f1d1d;border-color:#ef4444}
+.toast.ok{background:#064e3b;border-color:#10b981}
+.err-box{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#fca5a5;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+html[data-theme="light"] .err-box{color:#b91c1c}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px}
+.sec-title{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login-shell">
+  <div class="card login-box">
+    <div class="row between" style="margin-bottom:18px">
+      <div class="brand">
+        <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z"/><path d="M13 8l-3 5h4l-3 5"/></svg></div>
+        <div><div>BRC TECH PRO</div><div class="muted" style="font-weight:600">Owner Central Hub</div></div>
+      </div>
+      <button type="button" class="btn btn-sm" data-theme-toggle>☀/🌙</button>
+    </div>
+    <div id="loginErr" class="err-box hidden"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label class="lbl" for="loginPw">Password Web Owner</label>
+        <div class="pw-wrap">
+          <input id="loginPw" class="inp" type="password" placeholder="Masukkan password owner..." required autocomplete="current-password">
+          <button type="button" class="pw-btn" id="togglePw">LIHAT</button>
+        </div>
+      </div>
+      <button id="loginBtn" type="submit" class="btn btn-pri" style="width:100%;padding:11px">Masuk Panel Owner</button>
+    </form>
+    <div class="row between" style="margin-top:14px">
+      <button type="button" id="loginPingBtn" class="btn btn-sm">Tes Koneksi API</button>
+      <span id="loginPingTxt" class="muted">Siap terhubung</span>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z"/><path d="M13 8l-3 5h4l-3 5"/></svg></div>
+        <div>
+          <div style="font-size:15px">BRC TECH PRO</div>
+          <div class="muted"><span id="connDot" class="dot"></span> <span id="connTxt">Owner Online</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm" id="btnRefreshAll">↻ Refresh</button>
+        <button type="button" class="btn btn-sm" data-theme-toggle>☀/🌙</button>
+        <button type="button" class="btn btn-sm btn-bad" id="btnLogout">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="navTabs">
+    <button type="button" class="tab active" data-tab="dashboard">Dashboard</button>
+    <button type="button" class="tab" data-tab="buyers">Buyer & Lisensi</button>
+    <button type="button" class="tab" data-tab="modules">Modul APK</button>
+    <button type="button" class="tab" data-tab="logs">Log Keamanan</button>
+    <button type="button" class="tab" data-tab="settings">Pengaturan</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard">
+      <div class="row between" style="margin-bottom:12px">
+        <div class="muted" id="dashTime">Memuat ringkasan...</div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-warn" id="btnSweep">Cek Expired</button>
+          <button type="button" class="btn btn-sm" id="btnCleanSess">Bersihkan Sesi</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpiGrid"></div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="sec-title"><span>Antrian Pending ACC</span><button type="button" class="btn btn-sm" data-jump="buyers:PENDING">Lihat Semua</button></div>
+          <div id="dashPending" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="sec-title"><span>Distribusi Paket Langganan</span></div>
+          <div id="dashPeriods"></div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="sec-title"><span>Segera Habis (≤ 7 Hari)</span><button type="button" class="btn btn-sm" data-jump="buyers:ACTIVE">Kelola</button></div>
+          <div id="dashExpiring" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="sec-title"><span>Aktivitas Terbaru</span><button type="button" class="btn btn-sm" data-jump="logs:">Semua Log</button></div>
+          <div id="dashLogs" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUYERS -->
+    <section id="tab-buyers" class="hidden">
+      <div class="card" style="margin-bottom:12px">
+        <div class="grid2" style="align-items:end">
+          <div>
+            <label class="lbl" for="buyerSearch">Cari Buyer (ID, Nama, NIK, Toko, WA, HP, Device ID, Key)</label>
+            <input id="buyerSearch" class="inp" type="search" placeholder="Ketik kata kunci...">
+          </div>
+          <div class="row">
+            <div style="flex:1;min-width:140px">
+              <label class="lbl" for="buyerFilter">Filter Status</label>
+              <select id="buyerFilter" class="inp">
+                <option value="ALL">SEMUA STATUS</option>
+                <option value="PENDING">PENDING</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="EXPIRED">EXPIRED</option>
+                <option value="SUSPENDED">SUSPENDED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-pri" id="btnReloadBuyers" style="height:41px">Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="row between" style="margin-bottom:8px"><span class="muted" id="buyerCount">0 data</span></div>
+      <div id="buyerList" class="list"></div>
+    </section>
+
+    <!-- MODULES -->
+    <section id="tab-modules" class="hidden">
+      <div class="row between" style="margin-bottom:12px">
+        <div>
+          <div style="font-weight:800;font-size:15px">Kelola Modul Web APK</div>
+          <div class="muted">Perubahan status & URL wajib HTTPS langsung tersinkron ke APK.</div>
+        </div>
+        <button type="button" class="btn btn-pri" id="btnAddMod">+ Tambah Modul</button>
+      </div>
+      <div id="modGrid" class="mod-grid"></div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="tab-logs" class="hidden">
+      <div class="card">
+        <div class="sec-title">
+          <span>Riwayat Aktivitas & Keamanan (100 Terbaru)</span>
+          <button type="button" class="btn btn-sm" id="btnReloadLogs">↻ Muat Ulang</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="log-tbl">
+            <thead><tr><th>Waktu</th><th>Event</th><th>Actor</th><th>Detail</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="dash-grid">
+        <div class="card">
+          <div class="sec-title"><span>Endpoint Backend Apps Script</span></div>
+          <div class="field">
+            <label class="lbl">Web App URL (/exec)</label>
+            <input id="apiUrlShow" class="inp mono" readonly style="font-size:11px">
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" id="btnCopyApi">Salin URL</button>
+            <button type="button" class="btn btn-sm btn-pri" id="btnPingApi">Tes Koneksi (Ping)</button>
+          </div>
+          <div id="pingResult" class="muted" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <div class="sec-title"><span>Ganti Password Web Owner</span></div>
+          <form id="pwForm">
+            <div class="field"><label class="lbl">Password Lama</label><input id="pwOld" type="password" class="inp" required></div>
+            <div class="field"><label class="lbl">Password Baru (min. 8 karakter)</label><input id="pwNew" type="password" class="inp" minlength="8" required></div>
+            <div class="field"><label class="lbl">Ulangi Password Baru</label><input id="pwConf" type="password" class="inp" minlength="8" required></div>
+            <button type="submit" class="btn btn-pri">Simpan Password Baru</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modalRoot" class="overlay hidden">
+  <div class="modal">
+    <div class="row between" style="margin-bottom:14px">
+      <div id="modalTitle" style="font-size:16px;font-weight:800"></div>
+      <button type="button" class="btn btn-sm" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxPJthe22E7d7voJUHBA0nAVGvJoF9qPOM9Rfv7IdnFxq68jm7rWfqg5PKgaTooEQE/exec';
+  const TK_KEY = 'brc_owner_token';
+  const TH_KEY = 'brc_owner_theme';
+  const ICONS = ['auto','kasir','print','stok','report','user','money','promo','gear'];
+  const PERIODS = [
+    { v:'1', l:'1 Bulan' }, { v:'3', l:'3 Bulan' }, { v:'6', l:'6 Bulan' },
+    { v:'12', l:'12 Bulan' }, { v:'PERMANENT', l:'PERMANENT' }
+  ];
+
+  const S = { token: localStorage.getItem(TK_KEY) || '', tab:'dashboard', buyers:[], modules:[], dash:null };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fmtPeriod = p => String(p||'').toUpperCase()==='PERMANENT' ? 'PERMANENT' : `${p||1} Bulan`;
+  const cleanWa = p => { let d = String(p||'').replace(/\D/g,''); if(d.startsWith('0')) d='62'+d.slice(1); else if(d.startsWith('8')) d='62'+d; return d; };
+  const buildWaUrl = b => {
+    const p = cleanWa(b.no_wa); if(!p) return '';
+    const txt = `Halo ${b.nama} (${b.kode_toko}),\nLisensi APK *BRC TECH PRO* Anda:\n• ID: ${b.id_data}\n• HP: ${b.jenis_hp||'-'}\n• Paket: ${fmtPeriod(b.periode_bulan)}\n• Berlaku s/d: ${b.expired_at||'-'}\n• *LISENSI KEY:* \`${b.lisensi_key}\`\n\n1 Lisensi berlaku untuk 1 perangkat.`;
+    return `https://wa.me/${p}?text=${encodeURIComponent(txt)}`;
+  };
+  const safeHref = u => /^https:\/\//i.test(String(u||'')) ? u : '#';
+
+  let toastT;
+  function toast(msg, type='') {
+    const el = $('toast'); el.textContent = msg; el.className = 'toast ' + type;
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 3400);
+  }
+  async function copyTxt(txt, label='Disalin') {
+    try { await navigator.clipboard.writeText(String(txt)); toast(label, 'ok'); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); toast(label, 'ok');
+    }
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem(TH_KEY, t);
+  }
+  setTheme(localStorage.getItem(TH_KEY) || 'dark');
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn =>
+    btn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'))
+  );
+
+  async function api(payload, silentAuth=false) {
+    const body = Object.assign({}, payload);
+    if (!['ping','owner_login'].includes(body.action) && S.token) body.token = S.token;
+    let res, txt;
+    try {
+      res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify(body)
+      });
+      txt = await res.text();
+    } catch (e) {
+      $('connDot').classList.add('off'); $('connTxt').textContent = 'Offline / Error';
+      throw new Error('Gagal terhubung ke server Apps Script.');
+    }
+    let data;
+    try { data = JSON.parse(txt); }
+    catch { throw new Error('Respon server bukan JSON. Pastikan akses Deploy = Anyone.'); }
+    $('connDot').classList.remove('off'); $('connTxt').textContent = 'Owner Online';
+    if (!silentAuth && !data.ok && (data.code==='SESSION_EXPIRED' || data.code==='UNAUTHORIZED')) {
+      S.token = ''; localStorage.removeItem(TK_KEY);
+      showLogin(data.message || 'Sesi berakhir. Login ulang.');
+    }
+    return data;
+  }
+
+  function showLogin(errMsg='') {
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    if (errMsg) { $('loginErr').textContent = errMsg; $('loginErr').classList.remove('hidden'); }
+    else $('loginErr').classList.add('hidden');
+  }
+  function showApp() {
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('apiUrlShow').value = API_URL;
+  }
+
+  function openModal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modalRoot').classList.remove('hidden');
+  }
+  function closeModal() { $('modalRoot').classList.add('hidden'); $('modalBody').innerHTML = ''; }
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalRoot').addEventListener('click', e => { if (e.target === $('modalRoot')) closeModal(); });
+
+  function switchTab(tab, subFilter) {
+    S.tab = tab;
+    document.querySelectorAll('#navTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab===tab));
+    ['dashboard','buyers','modules','logs','settings'].forEach(t => $('tab-'+t).classList.toggle('hidden', t!==tab));
+    if (tab==='buyers') { if (subFilter) $('buyerFilter').value = subFilter; loadBuyers(); }
+    if (tab==='dashboard') loadDashboard();
+    if (tab==='modules') loadModules();
+    if (tab==='logs') loadLogs();
+  }
+  $('navTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab'); if (btn) switchTab(btn.dataset.tab);
+  });
+  document.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]');
+    if (j) { const [t, f] = j.dataset.jump.split(':'); switchTab(t, f); }
+  });
+
+  // Login
+  $('togglePw').addEventListener('click', () => {
+    const ip = $('loginPw'); const show = ip.type === 'password';
+    ip.type = show ? 'text' : 'password'; $('togglePw').textContent = show ? 'TUTUP' : 'LIHAT';
+  });
+  $('loginPingBtn').addEventListener('click', async () => {
+    $('loginPingTxt').textContent = 'Mengecek...';
+    try {
+      const r = await api({ action:'ping' }, true);
+      $('loginPingTxt').textContent = r.ok ? `ONLINE • ${r.time}` : 'Gagal';
+    } catch (e) { $('loginPingTxt').textContent = 'Tidak terjangkau'; }
+  });
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('loginErr').classList.add('hidden');
+    $('loginBtn').disabled = true; $('loginBtn').textContent = 'Memverifikasi...';
+    try {
+      const r = await api({ action:'owner_login', password:$('loginPw').value }, true);
+      if (!r.ok) { $('loginErr').textContent = r.message || 'Password salah'; $('loginErr').classList.remove('hidden'); return; }
+      S.token = r.token; localStorage.setItem(TK_KEY, r.token); $('loginPw').value = '';
+      showApp(); await loadDashboard(); toast('Selamat datang di Owner Hub', 'ok');
+    } catch (err) {
+      $('loginErr').textContent = err.message; $('loginErr').classList.remove('hidden');
+    } finally {
+      $('loginBtn').disabled = false; $('loginBtn').textContent = 'Masuk Panel Owner';
+    }
+  });
+
+  $('btnLogout').addEventListener('click', async () => {
+    try { await api({ action:'owner_logout' }, true); } catch {}
+    S.token = ''; localStorage.removeItem(TK_KEY); showLogin();
+  });
+  $('btnRefreshAll').addEventListener('click', () => switchTab(S.tab));
+
+  // Dashboard
+  async function loadDashboard() {
+    try {
+      const r = await api({ action:'owner_dashboard' });
+      if (!r.ok) return toast(r.message, 'err');
+      S.dash = r;
+      const sm = r.summary;
+      $('dashTime').textContent = `Diperbarui ${new Date().toLocaleTimeString('id-ID')} • ${sm.total_buyers} total buyer`;
+      const cards = [
+        ['Total Buyer', sm.total_buyers, 'acc'],
+        ['Pending ACC', sm.pending, 'warn'],
+        ['Buyer Aktif', sm.active, 'ok'],
+        ['Segera Habis ≤7 Hari', sm.expiring_soon, 'warn'],
+        ['Expired', sm.expired, 'bad'],
+        ['Suspend / Tolak', (sm.suspended||0)+(sm.rejected||0), 'bad'],
+        ['Total Modul', sm.total_modules, 'info'],
+        ['Modul Aktif', sm.active_modules, 'ok']
+      ];
+      $('kpiGrid').innerHTML = cards.map(([l,v,c]) => `<div class="kpi ${c}"><div class="k-lbl">${esc(l)}</div><div class="k-val">${esc(v)}</div></div>`).join('');
+
+      const pb = sm.period_breakdown || {};
+      const tot = Math.max(1, sm.total_buyers || 1);
+      $('dashPeriods').innerHTML = PERIODS.map(p => {
+        const cnt = pb[p.v] || 0; const pct = Math.round((cnt / tot) * 100);
+        return `<div class="bar-row"><div style="width:82px;font-weight:700">${esc(p.l)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div style="width:52px;text-align:right" class="mono">${cnt} (${pct}%)</div></div>`;
+      }).join('');
+
+      $('dashPending').innerHTML = (r.pending_list||[]).length
+        ? r.pending_list.slice(0,5).map(b => `
+          <div class="item"><div class="row between">
+            <div><b>${esc(b.nama)}</b> <span class="muted">(${esc(b.kode_toko)})</span><div class="muted">${esc(b.id_data)} • ${esc(b.jenis_hp||'-')} • ${esc(fmtPeriod(b.periode_bulan))}</div></div>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-ok" data-bact="acc" data-id="${esc(b.id_data)}">ACC</button>
+              <button type="button" class="btn btn-sm btn-bad" data-bact="reject" data-id="${esc(b.id_data)}">Tolak</button>
+            </div>
+          </div></div>`).join('')
+        : '<div class="empty">Tidak ada pendaftaran pending.</div>';
+
+      $('dashExpiring').innerHTML = (r.expiring_list||[]).length
+        ? r.expiring_list.slice(0,5).map(b => `
+          <div class="item"><div class="row between">
+            <div><b>${esc(b.nama)}</b> <span class="muted">(${esc(b.kode_toko)})</span><div class="muted">Habis: ${esc(b.expired_at)}</div></div>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-pri" data-bact="extend" data-id="${esc(b.id_data)}">Perpanjang</button>
+              <a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="${esc(buildWaUrl(b))}">WA</a>
+            </div>
+          </div></div>`).join('')
+        : '<div class="empty">Semua lisensi aktif aman.</div>';
+
+      $('dashLogs').innerHTML = (r.recent_logs||[]).length
+        ? r.recent_logs.slice(0,6).map(l => `<div class="item" style="padding:9px 11px"><div class="row between"><b style="font-size:12px">${esc(l.event)}</b><span class="muted">${esc(l.waktu)}</span></div><div class="muted" style="margin-top:2px">${esc(l.actor)} — ${esc(l.detail)}</div></div>`).join('')
+        : '<div class="empty">Belum ada aktivitas.</div>';
+
+      // Cache pending/expiring for quick dashboard actions
+      const map = new Map();
+      [...(S.buyers||[]), ...(r.pending_list||[]), ...(r.expiring_list||[])].forEach(b => map.set(b.id_data, b));
+      S.buyers = Array.from(map.values());
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  $('btnSweep').addEventListener('click', async () => {
+    try {
+      const r = await api({ action:'expire_sweep' });
+      toast(r.message || 'Selesai', r.ok?'ok':'err'); if (r.ok) loadDashboard();
+    } catch (e) { toast(e.message, 'err'); }
+  });
+  $('btnCleanSess').addEventListener('click', async () => {
+    try {
+      const r = await api({ action:'cleanup_sessions' });
+      toast(r.message || 'Selesai', r.ok?'ok':'err');
+    } catch (e) { toast(e.message, 'err'); }
+  });
+
+  // Buyers
+  async function loadBuyers() {
+    try {
+      const r = await api({
+        action:'list_buyers',
+        status:$('buyerFilter').value,
+        q:$('buyerSearch').value.trim()
+      });
+      if (!r.ok) return toast(r.message, 'err');
+      S.buyers = r.buyers || [];
+      $('buyerCount').textContent = `${S.buyers.length} data ditampilkan`;
+      if (!S.buyers.length) { $('buyerList').innerHTML = '<div class="card empty">Tidak ada buyer sesuai filter.</div>'; return; }
+      $('buyerList').innerHTML = S.buyers.map(renderBuyerCard).join('');
+    } catch (e) { toast(e.message, 'err'); }
+  }
+  function renderBuyerCard(b) {
+    const id = esc(b.id_data);
+    const waBtn = b.lisensi_key ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="${esc(buildWaUrl(b))}">Kirim WA</a>` : '';
+    let btns = '';
+    if (b.status === 'PENDING') {
+      btns = `<button type="button" class="btn btn-sm btn-ok" data-bact="acc" data-id="${id}">✅ ACC</button><button type="button" class="btn btn-sm btn-bad" data-bact="reject" data-id="${id}">Tolak</button>`;
+    } else if (b.status === 'ACTIVE') {
+      btns = `<button type="button" class="btn btn-sm btn-pri" data-bact="extend" data-id="${id}">+ Perpanjang</button>${waBtn}<button type="button" class="btn btn-sm" data-bact="reset" data-id="${id}">Reset HP</button><button type="button" class="btn btn-sm btn-warn" data-bact="suspend" data-id="${id}">Suspend</button>`;
+    } else if (b.status === 'EXPIRED') {
+      btns = `<button type="button" class="btn btn-sm btn-pri" data-bact="extend" data-id="${id}">+ Perpanjang</button><button type="button" class="btn btn-sm btn-ok" data-bact="activate" data-id="${id}">Aktifkan</button><button type="button" class="btn btn-sm" data-bact="reset" data-id="${id}">Reset HP</button>`;
+    } else {
+      btns = `<button type="button" class="btn btn-sm btn-ok" data-bact="activate" data-id="${id}">Aktifkan</button>`;
+    }
+    btns += `<button type="button" class="btn btn-sm" data-bact="edit" data-id="${id}">Edit</button><button type="button" class="btn btn-sm btn-bad" data-bact="del" data-id="${id}">Hapus</button>`;
+
+    return `<div class="card">
+      <div class="row between">
+        <div>
+          <span class="mono muted">${id}</span> • <b>${esc(b.nama)}</b> <span class="muted">(${esc(b.kode_toko)})</span>
+        </div>
+        <span class="badge st-${esc(b.status)}">${esc(b.status)}</span>
+      </div>
+      <div class="item-meta">
+        <div><span>NIK</span><b class="mono">${esc(b.nik||'-')}</b></div>
+        <div><span>No WA</span><b class="mono">${esc(b.no_wa||'-')}</b></div>
+        <div><span>Paket</span><b>${esc(fmtPeriod(b.periode_bulan))}</b></div>
+        <div><span>Jenis HP</span><b>${esc(b.jenis_hp||'-')}</b></div>
+        <div><span>Device ID</span><div class="row" style="gap:4px"><b class="mono" style="font-size:11px;word-break:break-all">${esc(b.device_id||'(kosong)')}</b>${b.device_id?`<button type="button" class="btn btn-sm" style="padding:2px 6px;font-size:10px" data-bact="copy-dev" data-id="${id}">Salin</button>`:''}</div></div>
+        <div><span>GPS</span><b>${esc(b.ceklist_gps||'-')} • ${esc(b.koordinat_gps||'-')}</b></div>
+        <div><span>Expired</span><b>${esc(b.expired_at||'-')}</b></div>
+        <div><span>Last Login</span><b>${esc(b.last_login||'-')}</b></div>
+      </div>
+      ${b.lisensi_key ? `<div style="margin-bottom:10px"><span class="key-box mono">${esc(b.lisensi_key)} <button type="button" class="btn btn-sm btn-pri" style="padding:2px 8px;font-size:11px" data-bact="copy-key" data-id="${id}">Salin Key</button></span></div>` : ''}
+      ${b.catatan ? `<div class="muted" style="margin-bottom:10px">Catatan: ${esc(b.catatan)}</div>` : ''}
+      <div class="row">${btns}</div>
+    </div>`;
+  }
+  $('btnReloadBuyers').addEventListener('click', loadBuyers);
+  $('buyerFilter').addEventListener('change', loadBuyers);
+  let srchT; $('buyerSearch').addEventListener('input', () => { clearTimeout(srchT); srchT = setTimeout(loadBuyers, 320); });
+
+  const findBuyer = id => S.buyers.find(x => x.id_data === id);
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-bact]'); if (!btn) return;
+    const act = btn.dataset.bact, b = findBuyer(btn.dataset.id);
+    if (!b) return;
+    if (act === 'copy-key') return copyTxt(b.lisensi_key, 'Lisensi Key disalin!');
+    if (act === 'copy-dev') return copyTxt(b.device_id, 'Device ID disalin!');
+    if (act === 'acc') return openAccModal(b);
+    if (act === 'extend') return openExtendModal(b);
+    if (act === 'edit') return openEditBuyerModal(b);
+    try {
+      let r;
+      if (act === 'reject') {
+        if (!confirm(`Tolak pendaftaran ${b.nama} (${b.id_data})?`)) return;
+        r = await api({ action:'reject_buyer', id_data:b.id_data, catatan:'Ditolak via Web Owner' });
+      } else if (act === 'suspend') {
+        if (!confirm(`Suspend lisensi ${b.nama}? Sesi aktif akan langsung diputus.`)) return;
+        r = await api({ action:'suspend_buyer', id_data:b.id_data, catatan:'Disuspend via Web Owner' });
+      } else if (act === 'activate') {
+        r = await api({ action:'activate_buyer', id_data:b.id_data });
+      } else if (act === 'reset') {
+        if (!confirm(`Reset Device ID milik ${b.nama}? HP lama akan terputus dan HP baru otomatis terkunci saat login berikutnya.`)) return;
+        r = await api({ action:'reset_device', id_data:b.id_data, new_device_id:'' });
+      } else if (act === 'del') {
+        if (!confirm(`HAPUS permanen buyer ${b.nama} (${b.id_data}) dari Sheet?`)) return;
+        r = await api({ action:'delete_buyer', id_data:b.id_data });
+      }
+      if (r) { toast(r.message || 'Berhasil', r.ok?'ok':'err'); if (r.ok) refreshActive(); }
+    } catch (err) { toast(err.message, 'err'); }
+  });
+
+  function refreshActive() { if (S.tab === 'dashboard') loadDashboard(); else loadBuyers(); }
+
+  function openAccModal(b) {
+    const opts = PERIODS.map(p => `<option value="${p.v}" ${String(b.periode_bulan).toUpperCase()===p.v?'selected':''}>${p.l}</option>`).join('');
+    openModal(`ACC Pendaftaran • ${b.id_data}`, `
+      <div class="muted" style="margin-bottom:12px"><b>${esc(b.nama)}</b> (${esc(b.kode_toko)}) • ${esc(b.jenis_hp||'-')}</div>
+      <form id="accForm">
+        <div class="field"><label class="lbl">Pilih Paket Aktif</label><select id="accPer" class="inp">${opts}</select></div>
+        <div class="field"><label class="lbl">Catatan (opsional)</label><input id="accCat" class="inp" value="${esc(b.catatan||'')}"></div>
+        <div class="row" style="justify-content:flex-end">
+          <button type="button" class="btn" onclick="document.getElementById('modalClose').click()">Batal</button>
+          <button type="submit" class="btn btn-ok">Konfirmasi ACC & Buat Key</button>
+        </div>
+      </form>`);
+    $('accForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const r = await api({ action:'approve_buyer', id_data:b.id_data, periode_bulan:$('accPer').value, catatan:$('accCat').value });
+        if (!r.ok) return toast(r.message, 'err');
+        const u = r.buyer;
+        openModal('✅ ACC Berhasil!', `
+          <div style="margin-bottom:10px"><b>${esc(u.nama)}</b> aktif hingga <b>${esc(u.expired_at)}</b>.</div>
+          <div class="field"><label class="lbl">LISENSI KEY (siap kirim)</label><input class="inp mono" value="${esc(u.lisensi_key)}" readonly></div>
+          <div class="row">
+            <button type="button" class="btn btn-pri" id="accCopy">Salin Key</button>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(r.wa_url || buildWaUrl(u))}">Kirim ke WhatsApp</a>
+          </div>`);
+        $('accCopy').addEventListener('click', () => copyTxt(u.lisensi_key, 'Lisensi Key disalin!'));
+        refreshActive();
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+
+  function openExtendModal(b) {
+    const opts = PERIODS.map(p => `<option value="${p.v}">${p.v==='PERMANENT'?'Ubah ke PERMANENT':'Tambah +'+p.l}</option>`).join('');
+    openModal(`Perpanjang Lisensi • ${b.id_data}`, `
+      <div class="muted" style="margin-bottom:12px"><b>${esc(b.nama)}</b> • Expired saat ini: <b>${esc(b.expired_at||'-')}</b></div>
+      <form id="extForm">
+        <div class="field"><label class="lbl">Durasi Perpanjangan</label><select id="extMon" class="inp">${opts}</select></div>
+        <div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-pri">Simpan Perpanjangan</button></div>
+      </form>`);
+    $('extForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const r = await api({ action:'extend_buyer', id_data:b.id_data, months:$('extMon').value });
+        toast(r.ok ? `Expired baru: ${r.buyer.expired_at}` : r.message, r.ok?'ok':'err');
+        if (r.ok) { closeModal(); refreshActive(); }
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+
+  function openEditBuyerModal(b) {
+    const pOpts = PERIODS.map(p => `<option value="${p.v}" ${String(b.periode_bulan).toUpperCase()===p.v?'selected':''}>${p.l}</option>`).join('');
+    const sOpts = ['PENDING','ACTIVE','EXPIRED','SUSPENDED','REJECTED'].map(s => `<option value="${s}" ${b.status===s?'selected':''}>${s}</option>`).join('');
+    openModal(`Edit Buyer • ${b.id_data}`, `
+      <form id="ebForm">
+        <div class="grid2">
+          <div class="field"><label class="lbl">NIK</label><input id="ebNik" class="inp mono" value="${esc(b.nik)}"></div>
+          <div class="field"><label class="lbl">Kode Toko</label><input id="ebToko" class="inp" value="${esc(b.kode_toko)}"></div>
+        </div>
+        <div class="field"><label class="lbl">Nama Lengkap</label><input id="ebNama" class="inp" value="${esc(b.nama)}" required></div>
+        <div class="grid2">
+          <div class="field"><label class="lbl">No WA</label><input id="ebWa" class="inp mono" value="${esc(b.no_wa)}"></div>
+          <div class="field"><label class="lbl">Jenis HP</label><input id="ebHp" class="inp" value="${esc(b.jenis_hp)}"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="lbl">Paket</label><select id="ebPer" class="inp">${pOpts}</select></div>
+          <div class="field"><label class="lbl">Status</label><select id="ebSt" class="inp">${sOpts}</select></div>
+        </div>
+        <div class="field"><label class="lbl">Catatan</label><textarea id="ebCat" class="inp">${esc(b.catatan)}</textarea></div>
+        <div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-pri">Simpan Perubahan</button></div>
+      </form>`);
+    $('ebForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const r = await api({
+          action:'update_buyer', id_data:b.id_data, nik:$('ebNik').value, nama:$('ebNama').value,
+          kode_toko:$('ebToko').value, no_wa:$('ebWa').value, jenis_hp:$('ebHp').value,
+          periode_bulan:$('ebPer').value, status:$('ebSt').value, catatan:$('ebCat').value
+        });
+        toast(r.message || 'Tersimpan', r.ok?'ok':'err');
+        if (r.ok) { closeModal(); refreshActive(); }
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+
+  // Modules
+  async function loadModules() {
+    try {
+      const r = await api({ action:'list_modules' });
+      if (!r.ok) return toast(r.message, 'err');
+      S.modules = r.modules || [];
+      if (!S.modules.length) { $('modGrid').innerHTML = '<div class="card empty">Belum ada modul. Klik + Tambah Modul.</div>'; return; }
+      $('modGrid').innerHTML = S.modules.map(m => {
+        const id = esc(m.id_modul); const on = m.status === 'ACTIVE';
+        return `<div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+          <div>
+            <div class="row between"><span class="mono muted">${id} • #${esc(m.urutan)}</span><span class="badge st-${on?'ACTIVE':'OFF'}">${esc(m.status)}</span></div>
+            <div style="font-weight:800;font-size:15px;margin:6px 0 3px">${esc(m.nama_modul)}</div>
+            <div class="muted" style="margin-bottom:6px">${esc(m.deskripsi||'-')}</div>
+            <a class="mono muted" href="${esc(safeHref(m.url))}" target="_blank" rel="noopener" style="font-size:11px;word-break:break-all;color:#a78bfa">${esc(m.url)}</a>
+            <div class="row" style="margin-top:8px"><span class="badge st-SUSPENDED">Ikon: ${esc(m.ikon)}</span><span class="badge st-PENDING">Paket: ${esc(m.min_paket)}</span></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm ${on?'btn-warn':'btn-ok'}" data-mact="toggle" data-id="${id}">${on?'Matikan':'Aktifkan'}</button>
+            <button type="button" class="btn btn-sm" data-mact="edit" data-id="${id}">Edit</button>
+            <button type="button" class="btn btn-sm btn-bad" data-mact="del" data-id="${id}">Hapus</button>
+          </div>
+        </div>`;
+      }).join('');
+    } catch (e) { toast(e.message, 'err'); }
+  }
+  $('btnAddMod').addEventListener('click', () => openModModal(null));
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-mact]'); if (!btn) return;
+    const m = S.modules.find(x => x.id_modul === btn.dataset.id); if (!m) return;
+    if (btn.dataset.mact === 'edit') return openModModal(m);
+    try {
+      if (btn.dataset.mact === 'toggle') {
+        const r = await api({ action:'toggle_module', id_modul:m.id_modul });
+        toast(r.message, r.ok?'ok':'err'); if (r.ok) loadModules();
+      } else if (btn.dataset.mact === 'del') {
+        if (!confirm(`Hapus modul ${m.nama_modul} (${m.id_modul})?`)) return;
+        const r = await api({ action:'delete_module', id_modul:m.id_modul });
+        toast(r.message, r.ok?'ok':'err'); if (r.ok) loadModules();
+      }
+    } catch (err) { toast(err.message, 'err'); }
+  });
+  function openModModal(m) {
+    const isEdit = Boolean(m);
+    const iOpts = ICONS.map(i => `<option value="${i}" ${(m?.ikon||'auto')===i?'selected':''}>${i}</option>`).join('');
+    openModal(isEdit ? `Edit Modul • ${m.id_modul}` : 'Tambah Modul Baru', `
+      <form id="modForm">
+        <div class="field"><label class="lbl">Nama Modul</label><input id="mdNama" class="inp" value="${esc(m?.nama_modul||'')}" required></div>
+        <div class="field"><label class="lbl">Deskripsi Singkat</label><textarea id="mdDesc" class="inp">${esc(m?.deskripsi||'')}</textarea></div>
+        <div class="field"><label class="lbl">URL Modul (wajib https://)</label><input id="mdUrl" type="url" class="inp mono" placeholder="https://..." value="${esc(m?.url||'')}" required></div>
+        <div class="grid2">
+          <div class="field"><label class="lbl">Ikon</label><select id="mdIkon" class="inp">${iOpts}</select></div>
+          <div class="field"><label class="lbl">Urutan</label><input id="mdUrut" type="number" min="1" class="inp" value="${esc(m?.urutan||S.modules.length+1)}"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="lbl">Minimal Paket</label><select id="mdPaket" class="inp"><option value="ALL" ${(m?.min_paket||'ALL')==='ALL'?'selected':''}>ALL (Semua Paket)</option><option value="3_BULAN" ${m?.min_paket==='3_BULAN'?'selected':''}>3_BULAN (≥3 Bln / Permanent)</option></select></div>
+          <div class="field"><label class="lbl">Status</label><select id="mdStat" class="inp"><option value="OFF" ${(m?.status||'OFF')==='OFF'?'selected':''}>OFF (Sembunyi)</option><option value="ACTIVE" ${m?.status==='ACTIVE'?'selected':''}>ACTIVE (Tampil di APK)</option></select></div>
+        </div>
+        <div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-pri">Simpan Modul</button></div>
+      </form>`);
+    $('modForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!/^https:\/\//i.test($('mdUrl').value.trim())) return toast('URL wajib diawali https://', 'err');
+      try {
+        const r = await api({
+          action:'save_module', id_modul:m?m.id_modul:'', nama_modul:$('mdNama').value.trim(),
+          deskripsi:$('mdDesc').value.trim(), url:$('mdUrl').value.trim(), ikon:$('mdIkon').value,
+          urutan:Number($('mdUrut').value||1), min_paket:$('mdPaket').value, status:$('mdStat').value
+        });
+        toast(r.message, r.ok?'ok':'err'); if (r.ok) { closeModal(); loadModules(); }
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+
+  // Logs & Settings
+  async function loadLogs() {
+    try {
+      const r = await api({ action:'list_logs', limit:100 });
+      if (!r.ok) return toast(r.message, 'err');
+      $('logBody').innerHTML = (r.logs||[]).length
+        ? r.logs.map(l => `<tr><td class="mono" style="white-space:nowrap">${esc(l.waktu)}</td><td><b>${esc(l.event)}</b></td><td>${esc(l.actor)}</td><td>${esc(l.detail)}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">Belum ada log.</td></tr>';
+    } catch (e) { toast(e.message, 'err'); }
+  }
+  $('btnReloadLogs').addEventListener('click', loadLogs);
+  $('btnCopyApi').addEventListener('click', () => copyTxt(API_URL, 'URL API disalin!'));
+  $('btnPingApi').addEventListener('click', async () => {
+    $('pingResult').textContent = 'Menghubungi server...';
+    try {
+      const r = await api({ action:'ping' });
+      $('pingResult').textContent = r.ok ? `✅ ${r.service} • ${r.status} • ${r.time} (${r.timezone})` : r.message;
+    } catch (e) { $('pingResult').textContent = '❌ ' + e.message; }
+  });
+  $('pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('pwNew').value !== $('pwConf').value) return toast('Konfirmasi password tidak cocok', 'err');
+    try {
+      const r = await api({ action:'change_owner_password', old_password:$('pwOld').value, new_password:$('pwNew').value });
+      if (!r.ok) return toast(r.message, 'err');
+      S.token = r.token; localStorage.setItem(TK_KEY, r.token); $('pwForm').reset();
+      toast('Password Web Owner berhasil diperbarui!', 'ok');
+    } catch (err) { toast(err.message, 'err'); }
+  });
+
+  // Auto-resume session
+  (async () => {
+    if (!S.token) return showLogin();
+    try {
+      const r = await api({ action:'owner_verify' }, true);
+      if (r.ok) { showApp(); loadDashboard(); }
+      else { S.token=''; localStorage.removeItem(TK_KEY); showLogin(); }
+    } catch { showLogin('Tidak dapat memverifikasi sesi. Cek koneksi.'); }
+  })();
+})();
+</script>
+</body>
+</html>
